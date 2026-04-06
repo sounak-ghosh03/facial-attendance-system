@@ -12,6 +12,11 @@ FACE_DETECTION_MODEL = "hog"
 ATTENDANCE_DEDUP_HOURS = 1         # Hours before same student can be logged again
 SESSION_ID_FORMAT = "%Y-%m-%d"     # Default session ID format (date-based)
 
+# Smart Attendance - Late Entry Detection
+ATTENDANCE_START_TIME = "09:00"    # Class start time (HH:MM, 24hr)
+ATTENDANCE_LATE_CUTOFF = "10:15"   # After this = Late (HH:MM, 24hr)
+ATTENDANCE_ABSENT_CUTOFF = "11:00" # After this = Absent (no entry counted)
+
 # Camera Settings
 CAMERA_INDEX = 0                   # 0 = default camera, 1 = external camera
 CAMERA_WIDTH = 640                 # Frame width (lower = faster)

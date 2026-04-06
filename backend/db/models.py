@@ -1,5 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, LargeBinary, Boolean, Float
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, LargeBinary, Boolean, Float, Enum
+from sqlalchemy.orm import declarative_base, relationship
 from datetime import datetime
 
 Base = declarative_base()
@@ -13,6 +13,9 @@ class Student(Base):
     photo_path = Column(String)
     created_at = Column(DateTime, default=datetime.utcnow)
 
+    attendance_logs = relationship("AttendanceLog", back_populates="student")
+
+
 class AttendanceLog(Base):
     __tablename__ = "attendance_log"
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -21,3 +24,10 @@ class AttendanceLog(Base):
     confidence = Column(Float)
     is_unknown = Column(Boolean, default=False)
     session_id = Column(String)
+
+    attendance_status = Column(
+        Enum("present", "late", "absent", name="attendance_status_enum"),
+        default="absent"
+    )
+
+    student = relationship("Student", back_populates="attendance_logs")

@@ -9,3 +9,7 @@ opencv-python==4.9.0.80
 python-multipart==0.0.9
 Pillow>=10.0.0
 numpy<2.0.0
+
+# Feature 3: Export support
+openpyxl>=3.1.0        # Excel export
+reportlab>=4.0.0       # PDF export
